@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import AOS from 'aos';
-import 'aos/dist/aos.css';
+// import 'aos/dist/aos.css'; // Removed due to missing module/type declarations error
 import { useLanguage } from '@/i18n';
 import Link from 'next/link';
 

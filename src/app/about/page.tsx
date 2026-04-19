@@ -1,65 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import AOS from 'aos';
-import 'aos/dist/aos.css';
+// import 'aos/dist/aos.css'; // Removed due to missing module/type declarations error
 import { useLanguage } from '@/i18n';
 import Link from 'next/link';
 import Image from 'next/image';
 import { SectionDivider } from '@/components';
 
-interface TeamMember {
-    id: number;
-    name: string;
-    role: string;
-    handle: string;
-    img: string;
-    bio: string;
-    repos: number;
-    followers: number;
-    following: number;
-    contributions: string;
-    linkedin: string;
-    github: string;
-}
-
 function AboutContent() {
     const { t, isRTL, language, toggleLanguage } = useLanguage();
-    const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
-
     useEffect(() => {
         AOS.init({ duration: 800, once: true });
     }, []);
-
-    // Prevent scrolling when modal is open
-    useEffect(() => {
-        if (selectedMember) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-        return () => {
-            document.body.style.overflow = 'unset';
-        };
-    }, [selectedMember]);
-
-    const teamMembers: TeamMember[] = Array(10).fill(null).map((_, i) => ({
-        id: i + 1,
-        name: `Student Name ${i + 1}`,
-        role: i % 2 === 0 ? 'Full Stack Developer' : 'Security Engineer',
-        handle: `student${i + 1}_dev`,
-        img: `https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 13}&backgroundColor=1a1a1a`,
-        bio: i % 2 === 0
-            ? "Passionate Full Stack Developer with a knack for building intuitive and secure user interfaces. Love React, Next.js, and coffee ☕."
-            : "Cybersecurity enthusiast focused on building robust infrastructures and preventing digital fraud. Python & Rust simplified.",
-        repos: 15 + i * 3,
-        followers: 40 + i * 7,
-        following: 10 + i,
-        contributions: "Last 30 days: 105 commits",
-        linkedin: "https://linkedin.com",
-        github: "https://github.com"
-    }));
-
     return (
         <div dir={isRTL ? 'rtl' : 'ltr'} className={`min-h-screen bg-black text-white selection:bg-teal-500/30 ${isRTL ? 'font-arabic' : 'font-sans'}`}>
             {/* Header */}
@@ -189,46 +142,7 @@ function AboutContent() {
                 </div>
             </section>
 
-            {/* Team Section */}
-            <section className="py-20">
-                <div className="container mx-auto max-w-6xl px-8 lg:px-16">
-                    <div className="text-center mb-16" data-aos="fade-up">
-                        <h2 className="text-3xl font-bold mb-4">{t('about_team_title')}</h2>
-                        <p className="text-gray-400 max-w-2xl mx-auto">{t('about_team_desc')}</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                        {teamMembers.map((member, idx) => (
-                            <div
-                                key={idx}
-                                className="group relative cursor-pointer"
-                                data-aos="fade-up"
-                                data-aos-delay={idx * 50}
-                                onClick={() => setSelectedMember(member)}
-                            >
-                                <div className="relative border border-white/10 rounded-xl bg-gray-800 backdrop-blur-sm hover:border-teal-500/50 transition-all duration-300 h-full flex flex-col shadow-lg hover:shadow-teal-500/20 group-hover:-translate-y-1 overflow-hidden">
-                                    <div className="w-full h-48 bg-white/5 relative">
-                                        <Image unoptimized src={member.img ?? ""} alt="Team Member" width={400} height={192} className="w-full h-full object-cover" />
-                                        <div className="absolute inset-0 bg-linear-to-t from-gray-900 to-transparent opacity-60" />
-                                    </div>
-
-                                    <div className="p-5 flex flex-col items-start flex-1 w-full">
-                                        <h3
-                                            className="text-base font-bold text-transparent bg-clip-text bg-linear-to-r from-white to-gray-400 group-hover:from-teal-400 group-hover:to-teal-500 transition-all duration-300 leading-tight mb-3 truncate w-full"
-                                            title={member.name}
-                                        >
-                                            {member.name}
-                                        </h3>
-                                        <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-500/10 text-teal-400 border border-teal-500/20">
-                                            {member.role}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            {/* Team Section Removed */}
             <SectionDivider />
             {/* Map & Contact */}
             <section className="py-20 bg-linear-to-b from-black to-gray-900">
@@ -302,82 +216,7 @@ function AboutContent() {
                 </div>
             </section>
 
-            {/* GitHub Profile Modal */}
-            {selectedMember && (
-                <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setSelectedMember(null)} style={{ zIndex: 100 }}>
-                    <div
-                        className="w-full max-w-5xl bg-[#0d1117] border border-[#30363d] rounded-xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200"
-                        onClick={e => e.stopPropagation()}
-                        dir="ltr"
-                    >
-                        {/* Header */}
-                        <div className="border-b border-[#30363d] bg-[#161b22] px-6 py-4 flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                                <i className="fa-brands fa-github text-white text-xl"></i>
-                                <span className="text-[#c9d1d9] font-mono text-sm">{selectedMember.handle} / README.md</span>
-                            </div>
-                            <button onClick={() => setSelectedMember(null)} className="text-[#8b949e] bg-gray-800 rounded-full p-2 w-8 h-8 cursor-pointer flex items-center justify-center hover:text-white transition-colors">
-                                <i className="fa-solid fa-xmark text-lg"></i>
-                            </button>
-                        </div>
-
-                        {/* Content */}
-                        <div className="p-8 max-h-[80vh] overflow-y-auto custom-scrollbar">
-                            <div className="flex flex-col md:flex-row gap-12 items-start">
-                                {/* Profile Side */}
-                                <div className="md:w-1/4 flex flex-col items-center md:items-start text-center md:text-start w-full shrink-0">
-                                    <div className="w-64 h-64 md:w-full md:h-auto aspect-square rounded-full border-2 border-[#30363d] overflow-hidden mb-6 shadow-xl relative bg-[#0d1117]">
-                                        <Image src={selectedMember.img ?? ""} alt={selectedMember.name} width={256} height={256} className="w-full h-full object-cover" />
-                                    </div>
-                                    <h2 className="text-2xl font-bold text-[#c9d1d9] mb-1">{selectedMember.name}</h2>
-                                    <p className="text-sm text-[#8b949e] font-mono mb-6">@{selectedMember.handle}</p>
-
-                                    <div className="flex gap-3 w-full">
-                                        <a href={selectedMember.linkedin} target="_blank" rel="noopener noreferrer" className="flex-1 py-2 rounded-md bg-[#0a66c2]/10 border border-[#0a66c2]/20 text-[#0a66c2] text-sm font-medium hover:bg-[#0a66c2]/20 transition-colors flex items-center justify-center gap-2">
-                                            <i className="fa-brands fa-linkedin"></i> LinkedIn
-                                        </a>
-                                        <a href={selectedMember.github} target="_blank" rel="noopener noreferrer" className="flex-1 py-2 rounded-md bg-[#21262d] border border-[rgba(240,246,252,0.1)] text-[#c9d1d9] text-sm font-medium hover:bg-[#30363d] transition-colors flex items-center justify-center gap-2">
-                                            <i className="fa-brands fa-github"></i> GitHub
-                                        </a>
-                                    </div>
-                                </div>
-
-                                {/* Readme Side */}
-                                <div className="md:w-3/4 w-full">
-                                    <div className="prose prose-invert max-w-none prose-headings:text-[#c9d1d9] prose-p:text-[#8b949e] prose-strong:text-[#c9d1d9] prose-code:text-[#c9d1d9]">
-                                        <div className="flex items-center gap-2 text-xs text-[#8b949e] mb-6 font-mono border-b border-[#21262d] pb-4">
-                                            <span className="text-[#c9d1d9] font-bold">{selectedMember.handle}</span>
-                                            <span>/</span>
-                                            <span>README.md</span>
-                                        </div>
-                                        <div className="text-center md:text-left mb-8">
-                                            <h3 className="text-3xl font-bold mb-4">Hi there 👋</h3>
-                                            <p className="text-lg leading-relaxed">
-                                                {selectedMember.bio}
-                                            </p>
-                                        </div>
-
-                                        <div className="bg-[#0d1117] border border-[#30363d] rounded-lg p-6 mb-8">
-                                            <h4 className="text-sm font-bold text-[#8b949e] uppercase tracking-wider mb-4 flex items-center gap-2">
-                                                <i className="fa-solid fa-wrench"></i>
-                                                Tech Stack
-                                            </h4>
-                                            <div className="flex flex-wrap gap-2">
-                                                {['React', 'Next.js', 'TypeScript', 'Node.js', 'Tailwind', 'PostgreSQL', 'Prisma'].map(tech => (
-                                                    <span key={tech} className="px-3 py-1.5 rounded-md bg-[#161b22] border border-[#30363d] text-sm text-[#58a6ff] font-mono hover:bg-[#1f2428] transition-colors cursor-default">
-                                                        {tech}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
+            {/* Team Modal Removed */}
         </div>
     );
 }

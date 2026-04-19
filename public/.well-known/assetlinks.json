@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.instashield_app_main",
+      "sha256_cert_fingerprints": [
+        "9A:BD:63:F3:E8:18:CC:B2:46:11:6D:35:DB:14:2B:8A:02:CA:5B:56:BF:84:8D:40:7E:13:50:D6:AF:73:33:65"
+      ]
+    }
+  }
+]
